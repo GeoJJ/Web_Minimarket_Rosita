@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-30",
+  "passed": [
+    "Esquema 9, 79 códigos únicos y credencial ficticia de caja válidos.",
+    "Caja efectivo: insuficiente rechazado, vuelto correcto, una venta y un descuento aun repitiendo la acción.",
+    "Pedido digital de recojo: envío cero, stock compartido, cuatro estados y ninguna segunda venta/salida al recoger.",
+    "Permisos, agente desactivado, cantidades inválidas y tarjeta obsoleta rechazados; tarjeta válida, turno y diferencia sin sumar tarjeta al efectivo.",
+    "Reportes y CSV: caja/pedido/canales, tres salidas y cuatro unidades sin doble conteo; filtro de recojo.",
+    "Migración v8→v9 conserva precios/stock/carrito/cuentas; no duplica agente. Roundtrip ventas, turnos, pedidos; corrupción/futuro/bloqueo manejados.",
+    "Ruta vial real Rosita→UTP, interpolación y fallback exclusivo; delivery con tarifa 6.50, snapshot inmutable, progreso persistido."
+  ],
+  "route": {
+    "coordinates": 358,
+    "distance": 11486.9,
+    "duration": 1225.4,
+    "fallback": false
+  }
+}

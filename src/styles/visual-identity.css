@@ -1,0 +1,19 @@
+
+.visual-identity { display: grid; gap: 1.6rem; }
+.visual-identity h1, .visual-identity h2 { margin: 0; }
+.visual-identity h1 { font: 800 clamp(32px, 4vw, 48px)/1.1 var(--font-title); }
+.visual-identity h2 { font: 750 20px/1.2 var(--font-title); margin-bottom: .85rem; }
+.visual-identity section { padding-block: 1rem; border-top: 1px solid var(--border); min-width: 0; }
+.identity-actions, .identity-icons { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+.identity-actions label { display: grid; gap: .25rem; }
+.visual-identity .identity-black-action { --ds-default-bg: #080808; --ds-default-ink: #fff; }
+.visual-identity .identity-pill { --radius-control: 999px; }
+.visual-identity .identity-pink-action { --ds-default-bg: #f4b8c8; --ds-default-ink: #17352a; }
+.identity-selected, .identity-special { display: inline-flex; gap: .4rem; align-items: center; padding: .45rem .7rem; background: #080808; color: white; border-radius: 5px; }
+.identity-selected svg, .identity-icons svg { width: 18px; height: 18px; }
+.identity-type, .identity-tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 166px), 1fr)); gap: .55rem; margin: 0; }
+.identity-type > div, .identity-tokens > div { padding: .7rem; border: 1px solid var(--border); border-radius: 6px; min-width: 0; }
+.identity-type dt { font-size: 22px; }
+.identity-type dd, .identity-tokens dd { margin: .3rem 0 0; color: var(--muted-foreground); }
+.identity-tokens dd { display: flex; gap: .4rem; align-items: center; overflow-wrap: anywhere; }
+.identity-swatch { width: 18px; height: 18px; flex: none; border: 1px solid var(--border); border-radius: 4px; background: var(--swatch); }

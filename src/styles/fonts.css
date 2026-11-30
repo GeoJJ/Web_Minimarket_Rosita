@@ -1,0 +1,38 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+}
+
+/* The storefront pairs Manrope headings with typewriter-style copy. */
+.customer-type,
+body:has(.customer-type) :is([data-slot="sheet-content"]:not(.cart-redesign-panel), [data-slot="dialog-content"]) {
+  --font-title: "Manrope", "DM Sans", sans-serif;
+  --font-body: "Courier New", monospace;
+  font-family: var(--font-body);
+}
+.customer-type :is(h1, h2, h3),
+body:has(.customer-type) :is([data-slot="sheet-content"]:not(.cart-redesign-panel) [data-slot="sheet-title"], [data-slot="dialog-title"]) {
+  font-family: var(--font-title);
+  font-weight: 800;
+}
+.customer-type .cinema-scene-content {
+  --font-title: "Manrope", "DM Sans", sans-serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+  font-family: var(--font-body);
+}
+.customer-type .cinema-scene-content :is(h1, h2, .cinema-explore, .cinema-film-picker button) {
+  font-variation-settings: normal;
+}
+.customer-type .cinema-scene-content :is(.cinema-explore, .cinema-film-picker button) {
+  font-family: var(--font-body);
+}

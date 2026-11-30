@@ -1,0 +1,89 @@
+.store-shell:has(.christmas-header-ornaments) { --christmas-ornament-height: 78px; }
+
+.home-header-ornaments.christmas-header-ornaments { inset-inline: clamp(7px, 1.8vw, 32px); }
+.christmas-header-ornaments > .home-header-ornament[data-style] { --diameter: 20px; }
+.christmas-header-ornaments > .home-header-ornament:nth-child(3n + 1) { --cord: 27px; }
+.christmas-header-ornaments > .home-header-ornament:nth-child(3n + 2) { --cord: 57px; }
+.christmas-header-ornaments > .home-header-ornament:nth-child(3n) { --cord: 40px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .smart-navigation.is-open .home-header-ornaments > .home-header-ornament {
+    animation: christmas-ornament-sway var(--sway-duration, 4.2s) ease-in-out var(--sway-delay, -1.2s) infinite alternate;
+  }
+  .home-header-ornaments > .home-header-ornament:nth-child(3n + 2) {
+    --sway-duration: 5.1s;
+    --sway-delay: -4.2s;
+    --sway-angle: 3.3deg;
+  }
+  .home-header-ornaments > .home-header-ornament:nth-child(3n) {
+    --sway-duration: 4.6s;
+    --sway-delay: -2.8s;
+  }
+  .home-header-ornaments > .home-header-ornament:nth-child(4n + 1) { --sway-delay: -3.6s; }
+}
+
+@keyframes christmas-ornament-sway {
+  from { transform: rotate(calc(-1 * var(--sway-angle, 4.1deg))); }
+  to { transform: rotate(var(--sway-angle, 4.1deg)); }
+}
+
+.store-header-pinned:has(.christmas-header-ornaments) .public-page-body {
+  scroll-margin-top: calc(var(--store-header-clearance, 168px) + var(--christmas-ornament-height));
+}
+
+@media (min-width: 1024px) {
+  .store-shell:has(.christmas-header-ornaments) .filter-sidebar {
+    --filter-top: calc(var(--store-header-clearance, 168px) + var(--christmas-ornament-height) + var(--space-4));
+    top: var(--filter-top);
+    max-height: calc(100dvh - var(--filter-top) - var(--space-4));
+  }
+}
+
+@media (max-width: 650px) {
+  .store-shell:has(.christmas-header-ornaments) { --christmas-ornament-height: 55px; }
+  .christmas-header-ornaments > .home-header-ornament:nth-child(even) { display: none; }
+  .christmas-header-ornaments > .home-header-ornament:nth-child(3n + 1) { --cord: 16px; }
+  .christmas-header-ornaments > .home-header-ornament:nth-child(3n + 2) { --cord: 34px; }
+  .christmas-header-ornaments > .home-header-ornament:nth-child(3n) { --cord: 24px; }
+}
+
+.store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom::after {
+  content: "";
+  display: block;
+  width: min(100%, 286px);
+  height: 64px;
+  align-self: center;
+  background-color: #fff;
+  mask: url('/images/navidad/trineo-blanco.webp') center bottom / contain no-repeat;
+}
+
+@media (min-width: 901px) {
+  .store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+  }
+  .store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom > :last-child {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: end;
+  }
+  .store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom::after {
+    grid-column: 2;
+    grid-row: 1;
+    height: 75px;
+    width: clamp(170px, 22vw, 286px);
+  }
+}
+
+@media (max-width: 900px) {
+  .store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom::after {
+    margin-inline: auto;
+    margin-top: 8px;
+  }
+}
+
+@media (601px <= width <= 900px) {
+  .store-shell:has(.christmas-header-ornaments[data-christmas]) .compact-footer-bottom::after { flex-basis: 100%; }
+}
